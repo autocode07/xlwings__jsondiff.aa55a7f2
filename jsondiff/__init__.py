@@ -472,12 +472,12 @@ class JsonDiffer(object):
                 d, s = self._obj_diff(v, w)
                 if s < 1.0:
                     changed[k] = d
-                smatched += 0.5 + 0.5 * s
+                smatched += 0.5 + s
         for k, v in b.items():
             if k not in a:
                 nadded += 1
                 added[k] = v
-        n_tot = nremoved + nmatched + nadded
+        n_tot = nremoved + nadded
         s = smatched / n_tot if n_tot != 0 else 1.0
         return self.options.syntax.emit_dict_diff(a, b, s, added, changed, removed), s
 
