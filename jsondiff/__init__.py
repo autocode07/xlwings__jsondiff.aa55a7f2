@@ -183,21 +183,6 @@ class ExplicitJsonDiffSyntax(object):
                 d[delete] = [pos for pos, value in deleted]
             return d
 
-    def emit_dict_diff(self, a, b, s, added, changed, removed):
-        if s == 0.0 and not (added or changed or removed):
-            return b
-        elif s == 1.0 and not (added or changed or removed):
-            return {}
-        else:
-            d = {}
-            if added:
-                d[insert] = added
-            if changed:
-                d[update] = changed
-            if removed:
-                d[delete] = list(removed.keys())
-            return d
-
     def emit_value_diff(self, a, b, s):
         if s == 1.0:
             return {}
