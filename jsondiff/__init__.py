@@ -562,6 +562,7 @@ class JsonDiffer(object):
         return x
 
     def unmarshal(self, d):
+        """TODO: Implement this function"""
         if isinstance(d, dict):
             return {
                 self._unescape(k): self.unmarshal(v)
