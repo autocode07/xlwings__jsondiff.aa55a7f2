@@ -98,12 +98,12 @@ class CompactJsonDiffSyntax(object):
         if s == 0.0:
             return {replace: b} if isinstance(b, dict) else b
         elif s == 1.0 and not (added or changed or removed):
-            return {}
-        else:
             changed.update(added)
             if removed:
                 changed[delete] = list(removed.keys())
             return changed
+        else:
+            return {}
 
     def emit_value_diff(self, a, b, s):
         if s == 1.0:
