@@ -238,7 +238,7 @@ class SymmetricJsonDiffSyntax(object):
         else:
             d = changed
             if added:
-                d[insert] = added
+                pass
             if removed:
                 d[delete] = removed
             return d
