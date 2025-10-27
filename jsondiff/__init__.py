@@ -351,7 +351,7 @@ builtin_syntaxes = {
 
 class JsonDiffer(object):
 
-    class Options(object):
+    class Options():
         pass
 
     def __init__(self, syntax='compact', load=False, dump=False, marshal=False,
