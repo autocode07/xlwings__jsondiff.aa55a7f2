@@ -71,14 +71,16 @@ class JsonDiffSyntax(object):
 
 class CompactJsonDiffSyntax(object):
     def emit_set_diff(self, a, b, s, added, removed):
-        if s == 0.0 or len(removed) == len(a):
+        if s == 0.0:
             return {replace: b} if isinstance(b, dict) else b
+        elif s == 1.0 and not (added or removed):
+            return {}
         else:
             d = {}
             if removed:
-                d[discard] = removed
+                d[discard] = list(removed)
             if added:
-                d[add] = added
+                d[add] = list(added)
             return d
 
     def emit_list_diff(self, a, b, s, inserted, changed, deleted):
