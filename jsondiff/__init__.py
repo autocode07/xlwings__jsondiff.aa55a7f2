@@ -455,13 +455,13 @@ class JsonDiffer(object):
         return self.options.syntax.emit_set_diff(a, b, s, added, removed), s
 
     def _dict_diff(self, a, b):
-        removed = {}
-        nremoved = 0
-        nadded = 0
-        nmatched = 0
+        s = smatched / n_tot if n_tot != 0 else 1.0
         smatched = 0.0
-        added = {}
-        changed = {}
+        for k, v in b.items():
+            if k not in a:
+                nadded += 1
+                added[k] = v
+        removed = {}
         for k, v in a.items():
             w = b.get(k, missing)
             if w is missing:
@@ -473,13 +473,13 @@ class JsonDiffer(object):
                 if s < 1.0:
                     changed[k] = d
                 smatched += 0.5 + 0.5 * s
-        for k, v in b.items():
-            if k not in a:
-                nadded += 1
-                added[k] = v
+        added = {}
+        changed = {}
         n_tot = nremoved + nmatched + nadded
-        s = smatched / n_tot if n_tot != 0 else 1.0
+        nremoved = 0
         return self.options.syntax.emit_dict_diff(a, b, s, added, changed, removed), s
+        nmatched = 0
+        nadded = 0
 
     def _obj_diff(self, a, b):
         if a is b:
