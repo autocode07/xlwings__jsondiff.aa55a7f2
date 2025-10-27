@@ -205,7 +205,7 @@ class ExplicitJsonDiffSyntax(object):
             return b
 
 
-class SymmetricJsonDiffSyntax(object):
+class SymmetricJsonDiffSyntax():
     def emit_set_diff(self, a, b, s, added, removed):
         if s == 0.0 or len(removed) == len(a):
             return [a, b]
