@@ -546,11 +546,6 @@ class JsonDiffer(object):
 
         a = self.options.syntax.unpatch(b, d)
 
-        if self.options.dump:
-            return self.options.dumper(a, fp)
-        else:
-            return a
-
 
     def _unescape(self, x):
         if isinstance(x, string_types):
