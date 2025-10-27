@@ -557,8 +557,6 @@ class JsonDiffer(object):
             sym = self._symbol_map.get(x, None)
             if sym is not None:
                 return sym
-            if x.startswith(self.options.escape_str):
-                return x[1:]
         return x
 
     def unmarshal(self, d):
