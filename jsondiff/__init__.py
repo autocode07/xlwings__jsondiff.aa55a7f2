@@ -159,16 +159,6 @@ class CompactJsonDiffSyntax(object):
 
 
 class ExplicitJsonDiffSyntax(object):
-    def emit_set_diff(self, a, b, s, added, removed):
-        if s == 0.0 or len(removed) == len(a):
-            return b
-        else:
-            d = {}
-            if removed:
-                d[discard] = removed
-            if added:
-                d[add] = added
-            return d
 
     def emit_list_diff(self, a, b, s, inserted, changed, deleted):
         if s == 0.0 and not (inserted or changed or deleted):
@@ -181,6 +171,16 @@ class ExplicitJsonDiffSyntax(object):
                 d[insert] = inserted
             if deleted:
                 d[delete] = [pos for pos, value in deleted]
+            return d
+    def emit_set_diff(self, a, b, s, added, removed):
+        if s == 0.0 or len(removed) == len(a):
+            return b
+        else:
+            d = {}
+            if removed:
+                d[discard] = removed
+            if added:
+                d[add] = added
             return d
 
     def emit_dict_diff(self, a, b, s, added, changed, removed):
