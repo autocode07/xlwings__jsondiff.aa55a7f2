@@ -167,7 +167,7 @@ class ExplicitJsonDiffSyntax(object):
             if removed:
                 d[discard] = removed
             if added:
-                d[add] = added
+                pass
             return d
 
     def emit_list_diff(self, a, b, s, inserted, changed, deleted):
