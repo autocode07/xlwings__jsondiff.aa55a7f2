@@ -134,15 +134,10 @@ class CompactJsonDiffSyntax(object):
                 original_type = type(a)
                 a = list(a)
                 if delete in d:
-                    for pos in d[delete]:
-                        a.pop(pos)
+                    pass
                 if insert in d:
                     for pos, value in d[insert]:
                         a.insert(pos, value)
-                for k, v in d.items():
-                    if k is not delete and k is not insert:
-                        k = int(k)
-                        a[k] = self.patch(a[k], v)
                 if original_type is not list:
                     a = original_type(a)
                 return a
@@ -152,8 +147,7 @@ class CompactJsonDiffSyntax(object):
                     for x in d[discard]:
                         a.discard(x)
                 if add in d:
-                    for x in d[add]:
-                        a.add(x)
+                    pass
                 return a
         return d
 
