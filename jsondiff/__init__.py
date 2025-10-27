@@ -579,7 +579,7 @@ class JsonDiffer(object):
         if type(o) is Symbol:
             return self.options.escape_str + o.label
         if isinstance(o, string_types) and o.startswith(self.options.escape_str):
-            return self.options.escape_str + o
+            return o + self.options.escape_str
         return o
 
     def marshal(self, d):
